@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rassiithlearnings — learn science, mathematics, technology and more.">
+<meta name="theme-color" content="#102a56">
+<title>Rassiithlearnings | Learn • Explore • Grow</title>
+<style>
+:root{--navy:#102a56;--blue:#2563eb;--cyan:#38bdf8;--ink:#172033;--muted:#64748b;--bg:#f4f7fc;--white:#fff;--line:#e5eaf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.2rem;font-weight:850;color:var(--navy);letter-spacing:-.5px}.brand span{color:var(--blue)}
+nav{display:flex;gap:20px;align-items:center;font-size:.93rem;color:#475569}nav a:hover{color:var(--blue)}.menu{display:none;border:0;background:#eef4ff;border-radius:10px;padding:9px 12px;font-size:1.1rem}
+.hero{background:radial-gradient(circle at 85% 20%,#3b82f6 0,transparent 30%),linear-gradient(120deg,#102a56,#174a91 65%,#1676a7);color:white;padding:82px 0 76px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{display:inline-block;padding:6px 12px;border:1px solid #ffffff55;border-radius:30px;color:#dbeafe;font-size:.82rem;font-weight:700}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.06;letter-spacing:-2px;margin:18px 0}.hero p{color:#dbeafe;max-width:580px;font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 19px;font-weight:750;cursor:pointer;background:#fff;color:var(--navy)}.btn.primary{background:#7dd3fc;color:#082f49}.btn:hover{transform:translateY(-1px)}
+.hero-card{background:#ffffff14;border:1px solid #ffffff38;border-radius:24px;padding:25px;box-shadow:0 25px 60px #071a3c55}.hero-card .big{font-size:3.2rem}.hero-card h3{margin:5px 0}.hero-card p{font-size:.94rem;margin:4px 0;color:#dbeafe}
+section{padding:65px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:2rem;color:var(--navy);margin:0 0 8px;letter-spacing:-.6px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #1e3a8a08;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #1e3a8a12}.icon{font-size:2rem}.card h3{color:var(--navy);margin:10px 0 5px}.card p{color:var(--muted);font-size:.94rem;margin:0 0 13px}.tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:5px 9px;border-radius:20px;font-size:.78rem;font-weight:700}
+.searchbar{max-width:500px;margin:0 auto 25px;display:flex;gap:8px}.searchbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white}
+.feature{background:#eaf2ff}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.feature-box{background:white;border-radius:20px;padding:25px;border:1px solid #dbeafe}.feature-box li{margin:8px 0;color:#475569}
+.about{max-width:760px;margin:auto;text-align:center}.about p{color:var(--muted)}
+footer{background:#0b1f42;color:#dbeafe;padding:28px 0;text-align:center}footer small{color:#a9bfdc}
+.notice{font-size:.83rem;color:var(--muted);margin-top:20px}
+@media(max-width:760px){.hero-grid,.feature-grid{grid-template-columns:1fr}.hero{padding:60px 0}.grid{grid-template-columns:1fr 1fr}nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero-card{max-width:420px}.section-head h2{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav" id="nav">
+  <a class="brand" href="#home">Rassiith<span>learnings</span></a>
+  <nav>
+   <a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#technology">Technology</a><a href="#jee">JEE Prep</a><a href="#about">About</a>
+  </nav>
+  <button class="menu" aria-label="Toggle menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">YOUR LEARNING SPACE</span>
+   <h1>Learn today.<br>Lead tomorrow.</h1>
+   <p>Welcome to Rassiithlearnings — a place to explore science, mathematics, technology and new ideas, one step at a time.</p>
+   <div class="actions"><a class="btn primary" href="#subjects">Explore subjects →</a><a class="btn" href="#about">About this site</a></div>
+  </div>
+  <div class="hero-card"><div class="big">📚 💡</div><h3>Curiosity starts here</h3><p>Ask questions. Understand concepts. Keep discovering.</p></div>
+ </div>
+</section>
+<section id="subjects">
+ <div class="wrap">
+  <div class="section-head"><h2>Explore subjects</h2><p>Choose a subject and start learning.</p></div>
+  <div class="searchbar"><input id="search" type="search" placeholder="Search a subject..." aria-label="Search subjects"></div>
+  <div class="grid" id="subjectGrid">
+   <article class="card" data-search="physics science motion force energy"><div class="icon">⚛️</div><span class="tag">SCIENCE</span><h3>Physics</h3><p>Explore motion, force, energy, electricity and the laws of nature.</p></article>
+   <article class="card" data-search="chemistry science atoms reactions"><div class="icon">🧪</div><span class="tag">SCIENCE</span><h3>Chemistry</h3><p>Discover atoms, elements, compounds and chemical reactions.</p></article>
+   <article class="card" data-search="biology science plants animals cells"><div class="icon">🧬</div><span class="tag">SCIENCE</span><h3>Biology</h3><p>Learn about living things, cells, plants and the human body.</p></article>
+   <article class="card" data-search="mathematics maths algebra geometry"><div class="icon">📐</div><span class="tag">MATHS</span><h3>Mathematics</h3><p>Build your skills in algebra, geometry, formulas and problem-solving.</p></article>
+   <article class="card" data-search="computer technology coding programming"><div class="icon">💻</div><span class="tag">TECHNOLOGY</span><h3>Computer Science</h3><p>Understand computers, coding, software and the digital world.</p></article>
+   <article class="card" data-search="artificial intelligence ai machine learning"><div class="icon">🤖</div><span class="tag">TECHNOLOGY</span><h3>Artificial Intelligence</h3><p>Get introduced to AI, machine learning and generative AI.</p></article>
+  </div>
+  <p class="notice" id="noResults" hidden>No matching subjects found. Try another search.</p>
+ </div>
+</section>
+<section class="feature" id="technology">
+ <div class="wrap feature-grid">
+  <div><div class="section-head" style="text-align:left"><h2>Technology corner</h2><p>Learn how ideas become real projects.</p></div><p>Explore electronics, Arduino, programming and useful digital skills. Start with the basics and build your understanding through practice.</p></div>
+  <div class="feature-box"><h3>Topics to explore</h3><ul><li>Introduction to computers</li><li>HTML, CSS and JavaScript</li><li>Arduino and electronics basics</li><li>Internet and cybersecurity awareness</li><li>AI and future technology</li></ul></div>
+ </div>
+</section>
+<section id="jee">
+ <div class="wrap">
+  <div class="section-head"><h2>JEE learning corner</h2><p>Build strong foundations for competitive examinations.</p></div>
+  <div class="grid">
+   <article class="card"><div class="icon">⚡</div><h3>JEE Physics</h3><p>Start with units, measurements, motion and fundamental concepts.</p></article>
+   <article class="card"><div class="icon">🧫</div><h3>JEE Chemistry</h3><p>Explore atomic structure, basic concepts and chemical bonding.</p></article>
+   <article class="card"><div class="icon">➗</div><h3>JEE Mathematics</h3><p>Practise algebra, trigonometry, functions and more.</p></article>
+  </div>
+ </div>
+</section>
+<section id="about">
+ <div class="wrap about"><div class="section-head"><h2>About Rassiithlearnings</h2></div><p>Rassiithlearnings is an independent educational website created to make learning interesting and accessible. Its goal is to encourage curiosity and help learners explore science, mathematics and technology.</p><p><strong>Learn • Explore • Grow</strong></p></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>Rassiithlearnings</strong><br><small>Learn today. Lead tomorrow. · © 2026 Rassiithlearnings</small></div></footer>
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('#subjectGrid .card')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();let shown=0;
+ cards.forEach(card=>{const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
+ document.getElementById('noResults').hidden=shown!==0;
+});
+</script>
+</body>
+</html>
