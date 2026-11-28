@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acids & Bases - Rassiith Learnings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.1rem; opacity: 0.92; max-width: 700px; margin: 0 auto; }
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav a:hover { background-color: #f0fdfa; }
+    main {
+      max-width: 860px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: #0f766e;
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #ccfbf1;
+      padding-bottom: 0.35rem;
+    }
+    h3 { color: #334155; font-size: 1.15rem; margin: 1rem 0 0.4rem; }
+    p { margin-bottom: 0.9rem; }
+    ul { margin-left: 1.4rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; }
+    .formula-box {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 6px 6px 0;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      color: #115e59;
+      margin: 1rem 0;
+    }
+    .subtopics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .subtopic-link {
+      display: block;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 1rem;
+      text-decoration: none;
+      color: #0f766e;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .subtopic-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.15);
+    }
+    .subtopic-link span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 0.3rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 3rem;
+    }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Acids & Bases</h1>
+    <p>Understanding proton donors, proton acceptors, neutralization, and the pH scale.</p>
+  </header>
+  
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="chemistry.html">Chemistry Hub</a>
+    <a href="what-is-chemistry.html">What is Chemistry?</a>
+    <a href="atomic-structure.html">Atomic Structure</a>
+    <a href="periodic-table.html">Periodic Table</a>
+    <a href="chemical-reactions.html">Chemical Reactions</a>
+    <a href="states-of-matter.html">States of Matter</a>
+    <a href="acids-and-bases.html">Acids &amp; Bases</a>
+  </nav>
+
+  <main>
+    
+        <div class="card">
+          <h2>Defining Acids and Bases</h2>
+          <ul>
+            <li><strong>Acids:</strong> Substances that release hydrogen ions (H<sup>+</sup>) in water. They taste sour, turn blue litmus paper red, and react with metals. Examples: Hydrochloric acid (HCl), Citric acid.</li>
+            <li><strong>Bases:</strong> Substances that release hydroxide ions (OH<sup>&minus;</sup>) or accept H<sup>+</sup> ions. They feel slippery, taste bitter, and turn red litmus paper blue. Examples: Sodium hydroxide (NaOH), Ammonia (NH<sub>3</sub>).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>The pH Scale &amp; Neutralization</h2>
+          <p>The <strong>pH scale</strong> ranges from 0 to 14 and measures the concentration of hydrogen ions in a solution:</p>
+          <ul>
+            <li><strong>pH &lt; 7:</strong> Acidic (e.g., lemon juice ~2, vinegar ~3)</li>
+            <li><strong>pH = 7:</strong> Neutral (pure water)</li>
+            <li><strong>pH &gt; 7:</strong> Basic / Alkaline (e.g., baking soda ~8.3, soap ~10)</li>
+          </ul>
+          <div class="formula-box">
+            Neutralization: Acid + Base &rarr; Salt + Water &nbsp;&nbsp;|&nbsp;&nbsp; HCl + NaOH &rarr; NaCl + H<sub>2</sub>O
+          </div>
+        </div>
+        
+  </main>
+  <footer>
+    <p>&copy; 2026 Rassiith Learnings &middot; Educational Science Resources</p>
+  </footer>
+</body>
+</html>
