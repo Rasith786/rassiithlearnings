@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Rassiithlearnings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554}
+header{background:#173b75;color:white;padding:20px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 9px #0001}
+input,button{padding:12px;margin:7px 0;width:100%;border-radius:7px;border:1px solid #bbb;font-size:16px}
+button{background:#1756a9;color:white;border:0;cursor:pointer}
+button.secondary{background:#64748b}
+.subject{border-top:1px solid #ddd;padding:12px 0}
+.topic{display:block;padding:8px}
+.topic input{width:auto}
+#dashboard{display:none}
+#message{color:#b91c1c}
+.progress{background:#ddd;height:14px;border-radius:10px;overflow:hidden}
+#bar{height:14px;width:0;background:#16834a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Rassiithlearnings</h1>
+<p>Student Dashboard</p>
+</header>
+
+<main>
+<section class="card" id="loginBox">
+<h2>Student Login</h2>
+<input id="email" type="email" placeholder="Enter your email">
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<button class="secondary" onclick="register()">Create Student Account</button>
+<button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+<p id="message"></p>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<h2>Welcome to your dashboard!</h2>
+<p id="studentEmail"></p>
+<button onclick="logout()">Logout</button>
+<a href="index.html">Back to Home</a>
+</div>
+
+<div class="card">
+<h2>My Learning Progress</h2>
+<p id="count">0 of 30 topics completed</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="percent">0%</p>
+</div>
+
+<div class="card">
+<h2>My Subjects</h2>
+<div id="subjects"></div>
+</div>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+getAuth, createUserWithEmailAndPassword,
+signInWithEmailAndPassword, signOut,
+onAuthStateChanged, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+// REPLACE THIS OBJECT WITH YOUR COPIED FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_AUTH_DOMAIN",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_STORAGE_BUCKET",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const subjects = {
+"Physics":[
+["What is Physics","what-is-physics.html"],
+["Motion","motion.html"],
+["Force","force.html"],
+["Energy","energy.html"],
+["Electricity","electricity.html"]
+],
+"Chemistry":[
+["What is Chemistry","what-is-chemistry.html"],
+["Chemical Reactions","chemical-reactions.html"],
+["Acids and Bases","acids-and-bases.html"],
+["Periodic Table","periodic-table.html"],
+["States of Matter","states-of-matter.html"],
+["Atomic Structure","atomic-structure.html"]
+],
+"Biology":[
+["What is Biology","what-is-biology.html"],
+["The Living World","the-living-world.html"],
+["Biological Classification","biological-classification.html"],
+["Plant Kingdom","plant-kingdom.html"],
+["Animal Kingdom","animal-kingdom.html"],
+["Cell: The Unit of Life","cell-the-unit-of-life.html"]
+],
+"Mathematics":[
+["Sets","sets.html"],
+["Relations and Functions","relations-and-functions.html"],
+["Trigonometric Functions","trigonometric-functions.html"],
+["Complex Numbers","complex-numbers-and-quadratic-equations.html"],
+["Permutations and Combinations","permutations-and-combinations.html"],
+["Sequences and Series","sequences-and-series.html"]
+],
+"Computer Science":[
+["Introduction to Computer Science","introduction-to-computer-science.html"],
+["Hardware and Software","computer-hardware-and-software.html"],
+["Number Systems","number-systems-and-data-representation.html"],
+["Algorithms and Flowcharts","algorithms-and-flowcharts.html"],
+["Python Basics","python-programming-basics.html"],
+["Computer Networks","computer-networks-and-internet.html"]
+]
+};
+
+function showMessage(text){
+ document.getElementById("message").textContent=text;
+}
+
+window.register=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  showMessage("Account created successfully!");
+ }catch(error){showMessage(error.message);}
+};
+
+window.login=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){showMessage(error.message);}
+};
+
+window.resetPassword=async()=>{
+ const email=document.getElementById("email").value.trim();
+ if(!email){showMessage("Enter your email first.");return;}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  showMessage("Password reset email sent.");
+ }catch(error){showMessage(error.message);}
+};
+
+window.logout=async()=>{await signOut(auth);};
+
+let progress={};
+
+function renderDashboard(){
+ const container=document.getElementById("subjects");
+ container.innerHTML="";
+ let total=0,done=0;
+
+ for(const [subject,topics] of Object.entries(subjects)){
+  const section=document.createElement("div");
+  section.className="subject";
+  const heading=document.createElement("h3");
+  heading.textContent=subject;
+  section.appendChild(heading);
+
+  topics.forEach(([name,url])=>{
+   total++;
+   const key=subject+"-"+name;
+   const label=document.createElement("label");
+   label.className="topic";
+
+   const checkbox=document.createElement("input");
+   checkbox.type="checkbox";
+   checkbox.checked=!!progress[key];
+
+   if(checkbox.checked)done++;
+
+   checkbox.addEventListener("change",()=>{
+    progress[key]=checkbox.checked;
+    localStorage.setItem("learningProgress",JSON.stringify(progress));
+    renderDashboard();
+   });
+
+   const link=document.createElement("a");
+   link.href=url;
+   link.textContent=name;
+
+   label.append(checkbox," ",link);
+   section.appendChild(label);
+  });
+  container.appendChild(section);
+ }
+
+ document.getElementById("count").textContent=
+ done+" of "+total+" topics completed";
+ document.getElementById("percent").textContent=
+ Math.round(done/total*100)+"%";
+ document.getElementById("bar").style.width=
+ (done/total*100)+"%";
+}
+
+onAuthStateChanged(auth,user=>{
+ document.getElementById("loginBox").style.display=user?"none":"block";
+ document.getElementById("dashboard").style.display=user?"block":"none";
+
+ if(user){
+  document.getElementById("studentEmail").textContent=user.email;
+  progress=JSON.parse(localStorage.getItem("learningProgress")||"{}");
+  renderDashboard();
+ }
+});
+</script>
+</body>
+</html>
