@@ -166,64 +166,104 @@ window.resetPassword=async()=>{
 
 window.logout=async()=>{await signOut(auth);};
 
-let progress={};
+let currentUser = null;
+let progress = {};
 
-function renderDashboard(){
- const container=document.getElementById("subjects");
- container.innerHTML="";
- let total=0,done=0;
+function renderDashboard() {
+ const container = document.getElementById("subjects");
+ container.innerHTML = "";
+ let total = 0, done = 0;
 
- for(const [subject,topics] of Object.entries(subjects)){
-  const section=document.createElement("div");
-  section.className="subject";
-  const heading=document.createElement("h3");
-  heading.textContent=subject;
+ for (const [subject, topics] of Object.entries(subjects)) {
+  const section = document.createElement("div");
+  section.className = "subject";
+
+  const heading = document.createElement("h3");
+  heading.textContent = subject;
   section.appendChild(heading);
 
-  topics.forEach(([name,url])=>{
+  topics.forEach(([name, url]) => {
    total++;
-   const key=subject+"-"+name;
-   const label=document.createElement("label");
-   label.className="topic";
+   const key = subject + "-" + name;
 
-   const checkbox=document.createElement("input");
-   checkbox.type="checkbox";
-   checkbox.checked=!!progress[key];
+   const label = document.createElement("label");
+   label.className = "topic";
 
-   if(checkbox.checked)done++;
+   const checkbox = document.createElement("input");
+   checkbox.type = "checkbox";
+   checkbox.checked = !!progress[key];
 
-   checkbox.addEventListener("change",()=>{
-    progress[key]=checkbox.checked;
-    localStorage.setItem("learningProgress",JSON.stringify(progress));
+   if (checkbox.checked) done++;
+
+   checkbox.addEventListener("change", async () => {
+    progress[key] = checkbox.checked;
     renderDashboard();
+
+    try {
+     await setDoc(
+      doc(db, "users", currentUser.uid, "progress", "learning"),
+      { progress: progress },
+      { merge: true }
+     );
+    } catch (error) {
+     console.error(error);
+     alert("Progress could not be saved. Please try again.");
+    }
    });
 
-   const link=document.createElement("a");
-   link.href=url;
-   link.textContent=name;
+   const link = document.createElement("a");
+   link.href = url;
+   link.textContent = name;
 
-   label.append(checkbox," ",link);
+   label.append(checkbox, " ", link);
    section.appendChild(label);
   });
+
   container.appendChild(section);
  }
 
- document.getElementById("count").textContent=
- done+" of "+total+" topics completed";
- document.getElementById("percent").textContent=
- Math.round(done/total*100)+"%";
- document.getElementById("bar").style.width=
- (done/total*100)+"%";
+ document.getElementById("count").textContent =
+  done + " of " + total + " topics completed";
+
+ document.getElementById("percent").textContent =
+  Math.round(done / total * 100) + "%";
+
+ document.getElementById("bar").style.width =
+  (done / total * 100) + "%";
 }
 
-onAuthStateChanged(auth,user=>{
- document.getElementById("loginBox").style.display=user?"none":"block";
- document.getElementById("dashboard").style.display=user?"block":"none";
+onAuthStateChanged(auth, async (user) => {
+ document.getElementById("loginBox").style.display =
+  user ? "none" : "block";
 
- if(user){
-  document.getElementById("studentEmail").textContent=user.email;
-  progress=JSON.parse(localStorage.getItem("learningProgress")||"{}");
+ document.getElementById("dashboard").style.display =
+  user ? "block" : "none";
+
+ if (!user) {
+  currentUser = null;
+  progress = {};
+  return;
+ }
+
+ currentUser = user;
+ document.getElementById("studentEmail").textContent = user.email;
+
+ try {
+  const progressRef = doc(
+   db, "users", user.uid, "progress", "learning"
+  );
+
+  const progressSnap = await getDoc(progressRef);
+
+  progress = progressSnap.exists()
+   ? (progressSnap.data().progress || {})
+   : {};
+
   renderDashboard();
+
+ } catch (error) {
+  console.error(error);
+  alert("Could not load your learning progress.");
  }
 });
 </script>
