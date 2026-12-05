@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Materials | Rassiithlearnings</title>
+<style>
+body{font-family:Arial;background:#f1f5fb;margin:0;color:#172b4d}
+header{background:#173b70;color:white;text-align:center;padding:25px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px}
+select{width:100%;padding:13px;margin:10px 0 18px;border:1px solid #bbb;border-radius:7px;font-size:16px}
+#result{background:#eaf2ff;padding:15px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Study Materials</h1>
+<p>Rassiithlearnings</p>
+<p>Samacheer Kalvi | Classes 6–12</p>
+</header>
+<main>
+<div class="card">
+<h2>Find Your Study Materials</h2>
+
+<label>Select Class</label>
+<select id="class">
+<option value="">Choose Class</option>
+</select>
+
+<label>Select Subject</label>
+<select id="subject">
+<option value="">Choose Subject</option>
+</select>
+
+<label>Select Language</label>
+<select id="language">
+<option>English</option>
+<option>Tamil</option>
+</select>
+
+<div id="result">
+Select your class and subject to continue.
+</div>
+</div>
+</main>
+
+<script>
+const data={
+6:["Tamil","English","Mathematics","Science","Social Science"],
+7:["Tamil","English","Mathematics","Science","Social Science"],
+8:["Tamil","English","Mathematics","Science","Social Science"],
+9:["Tamil","English","Mathematics","Science","Social Science"],
+10:["Tamil","English","Mathematics","Science","Social Science"],
+11:["Tamil","English","Mathematics","Physics","Chemistry","Biology","Computer Science","Commerce","Accountancy","Economics"],
+12:["Tamil","English","Mathematics","Physics","Chemistry","Biology","Computer Science","Commerce","Accountancy","Economics"]
+};
+
+const cls=document.getElementById("class");
+const sub=document.getElementById("subject");
+const lang=document.getElementById("language");
+const result=document.getElementById("result");
+
+for(let i=6;i<=12;i++){
+let o=document.createElement("option");
+o.value=i;
+o.textContent="Class "+i;
+cls.appendChild(o);
+}
+
+cls.onchange=()=>{
+sub.innerHTML='<option value="">Choose Subject</option>';
+result.textContent="Choose a subject.";
+(data[cls.value]||[]).forEach(s=>{
+let o=document.createElement("option");
+o.value=s;
+o.textContent=s;
+sub.appendChild(o);
+});
+};
+
+sub.onchange=show;
+lang.onchange=show;
+
+function show(){
+if(!cls.value||!sub.value)return;
+result.innerHTML="<h3>Class "+cls.value+" - "+sub.value+"</h3><p>Language: "+lang.value+"</p><p>Chapter-wise study materials will be added here.</p>";
+}
+</script>
+</body>
+</html>
