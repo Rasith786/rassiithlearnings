@@ -8,4 +8,71 @@
 <a class="card" href="mathematics.html"><div class="icon">📐</div><span class="tag">MATHS</span><h3>Mathematics</h3><p>Algebra, geometry, formulas and problem-solving.</p><span class="more">Open Mathematics →</span></a>
 <a class="card" href="computer-science.html"><div class="icon">💻</div><span class="tag">TECHNOLOGY</span><h3>Computer Science</h3><p>Computers, coding, software and the digital world.</p><span class="more">Open Computer Science →</span></a>
 <a class="card" href="artificial-intelligence.html"><div class="icon">🤖</div><span class="tag">TECHNOLOGY</span><h3>Artificial Intelligence</h3><p>AI, machine learning and generative AI basics.</p><span class="more">Open Artificial Intelligence →</span></a>
-</div></div></section><section class="feature" id="technology"><div class="wrap"><div class="head"><h2>Technology corner</h2><p>Explore electronics, Arduino, programming and useful digital skills.</p></div></div></section><section id="about"><div class="wrap about"><h2>About Rassiithlearnings</h2><p>An independent educational website created to make learning interesting and accessible. Learn • Explore • Grow.</p></div></section></main><footer>Rassiithlearnings · Learn today. Lead tomorrow.</footer></body></html>
+</div></div></section><section class="feature" id="technology"><div class="wrap"><div class="head"><h2>Technology corner</h2><p>Explore electronics, Arduino, programming and useful digital skills.</p></div></div></section><div style="text-align:center; margin:25px auto;">
+  <h2>Search Learning Topics</h2>
+
+  <input
+    type="text"
+    id="topicSearch"
+    placeholder="Search Physics, Chemistry..."
+    style="padding:12px;width:75%;max-width:400px;"
+    oninput="searchTopics()"
+  >
+
+  <div id="searchResults"></div>
+</div>
+
+<script>
+const topics = [
+  ["Physics","physics.html"],
+  ["What is Physics","what-is-physics.html"],
+  ["Motion","motion.html"],
+  ["Force","force.html"],
+  ["Energy","energy.html"],
+  ["Electricity","electricity.html"],
+  ["Chemistry","chemistry.html"],
+  ["What is Chemistry","what-is-chemistry.html"],
+  ["Chemical Reactions","chemical-reactions.html"],
+  ["Acids and Bases","acids-and-bases.html"],
+  ["Periodic Table","periodic-table.html"],
+  ["States of Matter","states-of-matter.html"],
+  ["Atomic Structure","atomic-structure.html"],
+  ["Biology","biology.html"],
+  ["Cell","cell-the-unit-of-life.html"],
+  ["Mathematics","mathematics.html"],
+  ["Sets","sets.html"],
+  ["Trigonometric Functions","trigonometric-functions.html"],
+  ["Computer Science","computer-science.html"],
+  ["Python Programming Basics","python-programming-basics.html"],
+  ["Algorithms and Flowcharts","algorithms-and-flowcharts.html"]
+];
+
+function searchTopics(){
+  const query = document
+    .getElementById("topicSearch")
+    .value.toLowerCase().trim();
+
+  const results = document.getElementById("searchResults");
+  results.innerHTML = "";
+
+  if(!query) return;
+
+  const matches = topics.filter(topic =>
+    topic[0].toLowerCase().includes(query)
+  );
+
+  if(matches.length === 0){
+    results.textContent = "No topics found.";
+    return;
+  }
+
+  matches.forEach(topic=>{
+    const link = document.createElement("a");
+    link.href = topic[1];
+    link.textContent = topic[0];
+    link.style.display = "block";
+    link.style.margin = "12px";
+    results.appendChild(link);
+  });
+}
+  </script><section id="about"><div class="wrap about"><h2>About Rassiithlearnings</h2><p>An independent educational website created to make learning interesting and accessible. Learn • Explore • Grow.</p></div></section></main><footer>Rassiithlearnings · Learn today. Lead tomorrow.</footer></body></html>
